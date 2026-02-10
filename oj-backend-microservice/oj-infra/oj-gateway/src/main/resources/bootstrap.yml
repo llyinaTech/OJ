@@ -1,0 +1,39 @@
+server:
+  port: 80
+
+spring:
+  application:
+    name: oj-gateway
+  config:
+    import:
+      - nacos:oj-common-redis.yaml?group=dev&refresh=true
+      - nacos:oj-common-satoken.yaml?group=dev&refresh=true
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:38848
+        username: nacos
+        password: nacos
+        group: dev
+        namespace: dev
+      config:
+        server-addr: 127.0.0.1:38848
+        file-extension: yaml
+        username: nacos
+        password: nacos
+        group: dev
+        namespace: dev
+    gateway:
+      routes:
+        - id: oj-auth
+          uri: lb://oj-auth
+          predicates:
+            - Path=/api/auth/**
+        - id: oj-user
+          uri: lb://oj-user
+          predicates:
+            - Path=/api/user/**
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true

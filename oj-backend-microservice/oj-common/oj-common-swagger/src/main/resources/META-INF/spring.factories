@@ -1,0 +1,2 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+com.llyina.oj.common.swagger.config.SwaggerConfig

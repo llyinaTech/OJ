@@ -1,0 +1,15 @@
+# Nacos 共享配置内容示例：
+# DataId: oj-common-redis.yaml
+# Group: DEFAULT_GROUP
+# ----------------------------------------------------
+spring:
+  data:
+    redis:
+      database: ${REDIS_DATABASE:0}
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      timeout: ${REDIS_TIMEOUT:5000}
+      password: ${REDIS_PASSWORD:Lyc031021@}
+  session:
+    store-type: redis
+    timeout: 2592000

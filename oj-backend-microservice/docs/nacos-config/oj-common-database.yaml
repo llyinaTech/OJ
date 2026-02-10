@@ -1,0 +1,21 @@
+# Nacos 共享配置内容示例：
+# DataId: oj-common-database.yaml
+# Group: DEFAULT_GROUP
+# ----------------------------------------------------
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # URL 建议在具体服务中覆盖，或者如果所有服务用同一个库也可以写在这里
+    # 但通常微服务各用各的库，这里主要配置 driver, username, password (如果是开发环境统一)
+    username: ${DATASOURCE_USERNAME:root}
+    password: ${DATASOURCE_PASSWORD:Lyc031021@}
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      logic-delete-field: isDelete
+      logic-delete-value: 1
+      logic-not-delete-value: 0

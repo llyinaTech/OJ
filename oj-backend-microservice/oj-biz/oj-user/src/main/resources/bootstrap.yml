@@ -1,0 +1,50 @@
+server:
+  port: 10001
+  servlet:
+    context-path: /api/user
+
+spring:
+  application:
+    name: oj-user
+  config:
+    import:
+      - nacos:oj-common-database.yaml?group=dev&refresh=true
+      - nacos:oj-common-redis.yaml?group=dev&refresh=true
+      - nacos:oj-common-satoken.yaml?group=dev&refresh=true
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:38848
+        username: nacos
+        password: nacos
+        group: dev
+        namespace: dev
+      config:
+        server-addr: 127.0.0.1:38848
+        file-extension: yaml
+        username: nacos
+        password: nacos
+        group: dev
+        namespace: dev
+
+  datasource: # 只要 URL 不一样，就需要在本地覆盖；如果一样，可以删掉这行
+    url: ${DATASOURCE_URL:jdbc:mysql://localhost:3306/db_oj?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai}
+
+# 本地特定的配置（无法抽取的）
+logging:
+  level:
+    com.llyina: debug
+    org.springframework.web: debug
+  pattern:
+    console: "%clr(%d{yyyy-MM-dd HH:mm:ss}){faint} [%thread] %clr(%-5level){highlight} %clr(%logger{36}){cyan} - %msg%n"
+  color:
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+  endpoint:
+    health:
+      show-details: when-authorized

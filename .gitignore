@@ -1,0 +1,93 @@
+# ==================== 通用忽略文件 ====================
+
+# 操作系统相关
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Icon?
+*.log
+
+# 编辑器相关
+.idea/
+*.swp
+*.swo
+*~
+
+# ==================== Java/Spring Boot 项目忽略 ====================
+
+# Maven
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+# Gradle
+.gradle/
+build/
+
+# IDE - Eclipse
+.classpath
+.project
+.settings/
+.factorypath
+.springBeans
+.sts4-cache
+
+# IDE - IntelliJ IDEA
+*.iws
+*.iml
+*.ipr
+
+# IDE - VS Code
+.vscode/
+
+# IDE - NetBeans
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+# ==================== Node.js/Vue 项目忽略 ====================
+
+# 依赖目录
+node_modules/
+
+# 构建输出
+/dist/
+.nuxt/
+.next/
+
+# 开发服务器日志
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# 本地环境配置
+.env.local
+.env.*.local
+
+# ==================== 数据库相关 ====================
+
+# 数据库文件
+*.db
+*.sqlite
+*.sqlite3
+
+# ==================== 其他 ====================
+
+# 临时文件
+*.tmp
+*.temp
+*~
+
+# 编译生成的文件
+*.class
+*.jar
+*.war
+*.ear
+
+# 覆盖测试报告
+jacoco/
+.coverage/

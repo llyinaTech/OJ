@@ -1,0 +1,27 @@
+server:
+  port: 10002
+  servlet:
+    context-path: /api/auth
+
+spring:
+  application:
+    name: oj-auth
+  config:
+    import:
+      - nacos:oj-common-redis.yaml?group=dev&refresh=true
+      - nacos:oj-common-satoken.yaml?group=dev&refresh=true
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:38848
+        username: nacos
+        password: nacos
+        group: dev
+        namespace: dev
+      config:
+        server-addr: 127.0.0.1:38848
+        file-extension: yaml
+        username: nacos
+        password: nacos
+        group: dev
+        namespace: dev
